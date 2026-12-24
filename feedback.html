@@ -15,9 +15,7 @@
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -36,12 +34,9 @@
 <section class="page-hero">
   <div class="wrap">
     <h1 class="h1 reveal">Feedback</h1>
-  </div>
-</section>
-<section class="section tight" style="padding-top:0">
-  <div class="wrap-narrow">
-    <iframe class="embed reveal" src="https://docs.google.com/forms/d/e/1FAIpQLScwSXRIjiDij8Otr-XRQkIyu2FpYkj1-lSjHL6_BOp8vrjOxA/viewform?embedded=true" title="Feedback form" loading="lazy">Loading&hellip;</iframe>
-    <p class="center soft" style="font-size:15px;margin-top:20px">Form not loading? <a class="link-arrow" style="font-size:15px" href="https://docs.google.com/forms/d/e/1FAIpQLScwSXRIjiDij8Otr-XRQkIyu2FpYkj1-lSjHL6_BOp8vrjOxA/viewform" target="_blank" rel="noopener">Open it in a new tab</a></p>
+    <p class="lead reveal d1">Our feedback form is a Google Form. It opens on Google&rsquo;s website in a new tab.</p>
+    <div class="actions reveal d2"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScwSXRIjiDij8Otr-XRQkIyu2FpYkj1-lSjHL6_BOp8vrjOxA/viewform" target="_blank" rel="noopener">Open feedback form</a></div>
+    <p class="soft reveal d3" style="font-size:15px;margin-top:22px;max-width:620px">When you open the form, Google processes your data, for example your IP address and what you type in. Please don&rsquo;t enter your full name or other personal details. More in our <a class="link-arrow" style="font-size:15px" href="privacy.html">privacy policy</a></p>
   </div>
 </section>
 
@@ -52,9 +47,10 @@
     <nav>
       <a href="about.html">About us</a>
       <a href="feedback.html">Feedback</a>
-      <a href="imprint.html">Imprint</a>
+      <a href="imprint.html">Impressum</a>
+      <a href="privacy.html">Datenschutz</a>
     </nav>
-    <p class="note">A school project by Jo, Theo, Jannik and Celina. If it ever feels like too much, talk to someone you trust.</p>
+    <p class="note">A school project by Jo, Theo, Jannik and Celina. This website shares our experiences and research &ndash; it is not medical or psychological advice. Need to talk to someone? In Germany you can call <a href="tel:116111">116&nbsp;111</a> (Nummer gegen Kummer, Mon&ndash;Sat 2&ndash;8&nbsp;pm, free and anonymous) or <a href="tel:116123">116&nbsp;123</a> (TelefonSeelsorge, 24/7). In an emergency, call <a href="tel:112">112</a>.</p>
   </div>
 </footer>
 <script src="main.js"></script>
