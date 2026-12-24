@@ -56,6 +56,32 @@
     requestAnimationFrame(step);
   }
 
+  /* ---- Startseite: Punkt schrumpft beim Scrollen in das Logo oben links ---- */
+  var dot = document.querySelector('.calm-dot');
+  var brandDot = document.querySelector('.nav .brand-dot');
+  if (dot && brandDot) {
+    var heroEl = dot.closest('.hero');
+    var dotTick = function () {
+      var p = Math.max(0, Math.min(1, window.scrollY / (heroEl.offsetHeight * 0.85)));
+      if (nav) nav.classList.toggle('scrolled-past', window.scrollY > heroEl.offsetHeight + (document.querySelector('.story') ? document.querySelector('.story').offsetHeight : 0) - 60);
+      if (reduce) return;
+      dot.style.animationPlayState = p > 0.02 ? 'paused' : 'running';
+      var a = dot.getBoundingClientRect(), b = brandDot.getBoundingClientRect();
+      // Ausgangsposition ohne Transform berechnen
+      dot.style.transform = 'none';
+      a = dot.getBoundingClientRect();
+      var e = p * p * (3 - 2 * p);
+      var dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+      var dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      var sc = 1 + (b.width / a.width - 1) * e;
+      dot.style.transform = 'translate(' + dx * e + 'px,' + dy * e + 'px) scale(' + sc + ')';
+      dot.style.opacity = String(1 - Math.max(0, (p - 0.75) / 0.25));
+    };
+    dotTick();
+    window.addEventListener('scroll', function () { requestAnimationFrame(dotTick); }, { passive: true });
+    window.addEventListener('resize', dotTick);
+  }
+
   /* ---- Hero: Text wird beim Runterscrollen kleiner und blasser ---- */
   var heroInner = document.querySelector('.hero .hero-inner');
   if (heroInner && !reduce) {

@@ -555,3 +555,85 @@ body { background: #fbfbfa; }
 .help-box a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .footer .help { width: 100%; font-size: 13px; }
 .footer .help a { opacity: 1; font-weight: 600; }
+
+/* ==========================================================
+   Mutigere Variante – Farbflächen, große Typo, Atem-Punkt
+   ========================================================== */
+:root { --deep: #0d3536; --deep-2: #124546; --mint: #9fd8cd; }
+
+/* Startseite: tiefes Petrol, riesige Schrift, atmender Punkt */
+.hero-home { background: var(--deep); color: #fff; place-items: end start; padding: 140px 0 9vh; overflow: hidden; }
+.hero-home .display { font-size: clamp(76px, 15.5vw, 230px); line-height: .9; letter-spacing: -.055em; color: #fff; }
+.hero-home .lead { color: rgba(255,255,255,.78); margin-top: 28px; }
+.hero-home .btn { background: #fff; color: var(--deep); }
+.hero-home .btn:hover { background: var(--mint); }
+.calm-dot {
+  position: absolute; right: -8vw; top: 12vh; z-index: 1;
+  width: min(62vw, 720px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #b9efe3 0%, #57b3a6 34%, #2b7a78 62%, rgba(43,122,120,0) 72%);
+  filter: blur(6px);
+  animation: dot-breathe 10s cubic-bezier(.45,0,.55,1) infinite;
+  will-change: transform, opacity;
+}
+@keyframes dot-breathe { 0%,100% { scale: .86; } 45% { scale: 1.02; } 55% { scale: 1.02; } }
+.hero-home .hero-inner { z-index: 2; }
+body[data-page="index"] .nav.glass { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.18); box-shadow: inset 0 1px 1px rgba(255,255,255,.25); }
+body[data-page="index"] .nav.glass:not(.scrolled-past) .brand,
+body[data-page="index"] .nav.glass:not(.scrolled-past) .nav-links a { color: #fff; }
+body[data-page="index"] .nav.glass:not(.scrolled-past) .nav-links a:hover { background: rgba(255,255,255,.14); }
+body[data-page="index"] .nav.glass:not(.scrolled-past) .nav-toggle span { background: #fff; }
+body[data-page="index"] .nav.scrolled-past { background: rgba(251,251,250,.72); border-color: rgba(0,0,0,.06); box-shadow: inset 0 1px 1px rgba(255,255,255,.9), 0 6px 24px rgba(0,0,0,.06); }
+@media (max-width: 860px) { body[data-page="index"] .nav.open .nav-links a { color: var(--text) !important; } }
+
+/* Story nahtlos an den Hero anschließen */
+.story.dark { background: var(--deep); }
+.story-line { color: #fff; }
+.story-line.final span { color: var(--mint); }
+
+/* Themenliste: Zeile füllt sich beim Hover mit Farbe */
+.bento .card { position: relative; padding-left: 0; padding-right: 0; transition: padding .45s var(--ease), color .3s; }
+.bento .card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--deep);
+  transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease); border-radius: 0;
+}
+.bento .card:hover { padding-left: 28px; padding-right: 28px; color: #fff; }
+.bento .card:hover::before { transform: scaleX(1); }
+.bento .card:hover .h3, .bento .card:hover .card-go { color: #fff; }
+.bento .card:hover p { color: rgba(255,255,255,.75); }
+@media (hover: none) { .bento .card:hover { padding-left: 0; padding-right: 0; color: inherit; } .bento .card:hover::before { transform: scaleX(0); } }
+
+/* Unterseiten: jede Seite bekommt ihre eigene ruhige Farbfläche */
+.page-hero { margin-bottom: 0; padding: 170px 0 80px; background: var(--hero, transparent); }
+.page-hero .h1 { font-size: clamp(48px, 8.4vw, 116px); line-height: .96; letter-spacing: -.045em; }
+body[data-page="exam-anxiety"] { --hero: #ece4d6; }
+body[data-page="your-body"] { --hero: #dde7ee; }
+body[data-page="what-helps"] { --hero: #dcebe4; }
+body[data-page="inside-out-2"] { --hero: #f1dfd5; }
+body[data-page="our-stories"] { --hero: #e8e4dc; }
+body[data-page="about"], body[data-page="feedback"] { --hero: #dcebe4; }
+body[data-page="imprint"] .page-hero, body[data-page="privacy"] .page-hero { padding-bottom: 40px; }
+body[data-page="imprint"] .page-hero .h1, body[data-page="privacy"] .page-hero .h1 { font-size: clamp(40px, 6vw, 72px); }
+.page-hero + .section { padding-top: clamp(60px, 8vw, 100px) !important; }
+
+/* Weiter-Block in Petrol */
+.next-page { background: var(--deep); }
+.next-page:hover { background: var(--deep-2); }
+.next-page small { color: var(--mint); }
+
+/* Footer mit großer Wortmarke */
+.footer { padding-top: 70px; }
+.footer-mark {
+  width: 100%; margin: 26px 0 6px; font-size: clamp(56px, 13.5vw, 196px); font-weight: 800;
+  letter-spacing: -.06em; line-height: .85; color: var(--deep); opacity: .9;
+}
+
+/* Akzent-Buttons */
+.btn { background: var(--deep); }
+.btn:hover { background: var(--deep-2); }
+.tile .num { background: var(--deep); }
+.loop-node.active { background: var(--deep); }
+.dark { background: var(--deep); }
+.dark .glass:not(.nav), .dark .panel { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.1); }
+.stat-number { white-space: nowrap; font-size: clamp(72px, 15vw, 200px); }
+.wrap-narrow > .stat-number { max-width: none; }
+.versus .now { background: var(--deep); }
